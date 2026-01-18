@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сауна "Хуторок" | Бани на дровах</title>
+    <!-- Подключение шрифтов в русском стиле -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Ruslan+Display&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- ОСНОВНЫЕ СТИЛИ (CSS) --- */
+        :root {
+            --primary-wood: #5D4037; /* Темное дерево */
+            --light-wood: #D7CCC8;   /* Светлое дерево */
+            --accent-gold: #FFD700;  /* Золото */
+            --bg-color: #FAFAFA;
+            --text-color: #3E2723;
+            --white: #FFFFFF;
+            /* Переменные для фона hero - легко менять картинку и уровень затемнения */
+            --hero-bg-image: url('https://bany.kz/index/photo/792-img_0150.jpg');
+            --hero-overlay: 0.6; /* 0 - прозрачно, 1 - полностью черный */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, .logo {
+            font-family: 'Ruslan Display', cursive; /* Шрифт в русском стиле */
+            text-transform: uppercase;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        /* --- ШАПКА --- */
+        header {
+            background-color: var(--primary-wood);
+            color: var(--white);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .nav-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            color: var(--accent-gold);
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            transition: color 0.3s;
+            font-weight: 600;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-gold);
+        }
+
+        .burger {
+            display: none;
+            cursor: pointer;
+            font-size: 24px;
+        }
+
+        /* --- ГЛАВНЫЙ ЭКРАН (HERO) --- */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,var(--hero-overlay)), rgba(0,0,0,var(--hero-overlay))), var(--hero-bg-image) no-repeat center center/cover;
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+        }
+
+        .hero-content h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            color: var(--accent-gold);
+            text-shadow: 2px 2px 4px black;
+        }
+
+        .hero-content p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-gold);
+            color: var(--primary-wood);
+            padding: 12px 30px;
+            border-radius: 5px;
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #FFC107;
+            transform: scale(1.05);
+        }
+
+        /* --- СЕКЦИИ --- */
+        section {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 40px;
+            color: var(--primary-wood);
+            border-bottom: 2px solid var(--accent-gold);
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+        
+        .title-wrapper {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        /* --- КАРТОЧКИ БАНЬ --- */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            border: 1px solid #eee;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            background-color: #ccc;
+        }
+
+        .card-content {
+            padding: 20px;
+        }
+
+        .card-title {
+            font-size: 22px;
+            color: var(--primary-wood);
+            margin-bottom: 10px;
+        }
+
+        .card-price {
+            font-weight: bold;
+            color: #d32f2f;
+            font-size: 18px;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .card-desc {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-bottom: 15px;
+        }
+
+        .tag {
+            background-color: var(--light-wood);
+            font-size: 12px;
+            padding: 4px 8px;
+            border-radius: 4px;
+            color: var(--primary-wood);
+        }
+
+        /* --- УСЛУГИ --- */
+        .services-list li {
+            background: var(--white);
+            margin-bottom: 10px;
+            padding: 15px;
+            border-left: 4px solid var(--accent-gold);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        /* --- ФОРМА БРОНИРОВАНИЯ --- */
+        #booking {
+            background-color: var(--primary-wood);
+            color: var(--white);
+            background-image: url('https://www.transparenttextures.com/patterns/wood-pattern.png'); /* Текстура дерева */
+        }
+        
+        #booking .section-title {
+            color: var(--white);
+            border-color: var(--accent-gold);
+        }
+
+        .booking-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 10px;
+            border: 1px solid var(--accent-gold);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px;
+            border-radius: 5px;
+            border: none;
+            font-family: inherit;
+        }
+
+        /* --- ФУТЕР --- */
+        footer {
+            background-color: #2D1B16;
+            color: #aaa;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .social-links {
+            margin: 20px 0;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .social-links img {
+            width: 50px;
+            height: 50px;
+            object-fit: contain;
+        }
+
+        .social-links a:hover {
+            transform: scale(1.1);
+        }
+        
+        .contact-info p {
+            margin: 5px 0;
+            color: var(--white);
+        }
+
+        /* --- ПЛАВАЮЩИЕ ИКОНКИ СОЦСЕТЕЙ --- */
+        .floating-social {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            z-index: 999;
+        }
+
+        .floating-social a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .floating-social a:hover {
+            transform: scale(1.15);
+        }
+
+        .floating-social img {
+            width: 60px;
+            height: 60px;
+            object-fit: contain;
+        }
+
+        /* --- АДАПТИВНОСТЬ (Mobile) --- */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                background-color: var(--primary-wood);
+                position: absolute;
+                top: 60px;
+                right: 0;
+                width: 100%;
+                text-align: center;
+                padding: 20px 0;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .burger {
+                display: block;
+            }
+
+            .hero-content h1 {
+                font-size: 32px;
+            }
+
+            .floating-social {
+                right: 10px;
+                bottom: 10px;
+            }
+
+            .floating-social img {
+                width: 50px;
+                height: 50px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Навигация -->
+    <header>
+        <div class="container nav-wrapper">
+            <div class="logo">ХУТОРОК</div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#about">О нас</a></li>
+                    <li><a href="#saunas">Бани</a></li>
+                    <li><a href="#hotel">Гостиница</a></li>
+                    <li><a href="#services">Услуги</a></li>
+                    <li><a href="#contacts">Контакты</a></li>
+                </ul>
+            </nav>
+            <div class="burger">☰</div>
+        </div>
+    </header>
+
+    <!-- Главный экран -->
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>Душевный отдых в "Хуторке"</h1>
+            <p>8 двухэтажных бань на березовых дровах, бассейны, караоке и настоящий русский пар.</p>
+            <a href="#booking" class="btn">Забронировать</a>
+        </div>
+    </section>
+
+    <!-- О нас -->
+    <section id="about" style="background-color: #f4f4f4;">
+        <div class="container">
+            <div class="title-wrapper"><h2 class="section-title">Добро пожаловать</h2></div>
+            <p style="text-align: center; max-width: 900px; margin: 0 auto 50px; font-size: 16px;">
+                Комплекс "Хуторок" — это место, где традиции русской бани сочетаются с современным комфортом. 
+                Стены из кирпича и натурального дерева создают неповторимый микроклимат.
+            </p>
+            <div class="grid">
+                <div class="card" style="text-align: center;">
+                    <div style="font-size: 48px; padding: 30px 0;">🔥</div>
+                    <div class="card-content">
+                        <h3 class="card-title">Березовые дрова</h3>
+                        <p class="card-desc">Парные на настоящих березовых дровах создают аутентичный русский пар. Натуральное и ароматное отопление.</p>
+                    </div>
+                </div>
+
+                <div class="card" style="text-align: center;">
+                    <div style="font-size: 48px; padding: 30px 0;">🎤</div>
+                    <div class="card-content">
+                        <h3 class="card-title">Караоке AST MINI</h3>
+                        <p class="card-desc">Профессиональное караоке оборудование для развлечений. Создавайте незабываемые вечера в компании друзей.</p>
+                    </div>
+                </div>
+
+                <div class="card" style="text-align: center;">
+                    <div style="font-size: 48px; padding: 30px 0;">🏊</div>
+                    <div class="card-content">
+                        <h3 class="card-title">Теплые бассейны</h3>
+                        <p class="card-desc">Комфортные бассейны для охлаждения после парной. Некоторые с водопадом и гидромассажем.</p>
+                    </div>
+                </div>
+
+                <div class="card" style="text-align: center;">
+                    <div style="font-size: 48px; padding: 30px 0;">🚗</div>
+                    <div class="card-content">
+                        <h3 class="card-title">Закрытая парковка</h3>
+                        <p class="card-desc">Безопасная и защищенная парковка для вашего автомобиля. Не беспокойтесь о погоде.</p>
+                    </div>
+                </div>
+
+                <div class="card" style="text-align: center;">
+                    <div style="font-size: 48px; padding: 30px 0;">🏛️</div>
+                    <div class="card-content">
+                        <h3 class="card-title">8 уникальных срубов</h3>
+                        <p class="card-desc">От 4 до 20 мест. Каждый сруб - это отдельный мир с собственной атмосферой и удобствами.</p>
+                    </div>
+                </div>
+
+                <div class="card" style="text-align: center;">
+                    <div style="font-size: 48px; padding: 30px 0;">🧖</div>
+                    <div class="card-content">
+                        <h3 class="card-title">Хамам</h3>
+                        <p class="card-desc">Турецкая парная для мягкого и влажного пара. Идеально дополнит русскую баню.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Бани и Сауны -->
+    <section id="saunas" style="background-color: #f4f4f4;">
+        <div class="container">
+            <div class="title-wrapper"><h2 class="section-title">Наши Срубы</h2></div>
+            
+            <div class="grid">
+                <!-- Сауна 4 места -->
+                <div class="card">
+                    <img src="media/img/bassein1.jpeg" alt="Сауна 4 места" class="card-img">
+                    <div class="card-content">
+                        <h3 class="card-title">4-местная сауна</h3>
+                        <span class="card-price">6 000 – 11 000 ₸/час</span>
+                        <div class="features">
+                            <span class="tag">Караоке</span>
+                            <span class="tag">Бильярд</span>
+                            <span class="tag">Ведро "Ливень"</span>
+                        </div>
+                        <p class="card-desc">Гостевая зона на 4 персоны, Smart TV, русский бильярд, 2 комнаты отдыха, парная на дровах.</p>
+                        <a href="#booking" class="btn" onclick="selectHall('4-местная сауна')">Выбрать</a>
+                    </div>
+                </div>
+
+                <!-- Сауна 5 мест (Вариант 1) -->
+                <div class="card">
+                    <img src="media/img/komnata1.jpg" alt="Сауна 5 мест" class="card-img">
+                    <div class="card-content">
+                        <h3 class="card-title">5-местная сауна (№1)</h3>
+                        <span class="card-price">6 000 – 12 000 ₸/час</span>
+                        <div class="features">
+                            <span class="tag">Караоке</span>
+                            <span class="tag">Smart TV</span>
+                            <span class="tag">На дровах</span>
+                        </div>
+                        <p class="card-desc">Гостевая зона на 5 персон, комната отдыха, русская парная на березовых дровах, обливное ведро.</p>
+                        <a href="#booking" class="btn" onclick="selectHall('5-местная сауна №1')">Выбрать</a>
+                    </div>
+                </div>
+
+                <!-- Сауна 6 мест -->
+                <div class="card">
+                    <img src="media/img/komnata2.jpg" alt="Сауна 6 мест" class="card-img">
+                    <div class="card-content">
+                        <h3 class="card-title">6-местная сауна</h3>
+                        <span class="card-price">7 000 – 14 000 ₸/час</span>
+                        <div class="features">
+                            <span class="tag">Бассейн</span>
+                            <span class="tag">Бильярд</span>
+                            <span class="tag">Караоке</span>
+                        </div>
+                        <p class="card-desc">Гостевая зона на 6 персон, бассейн, 2 комнаты отдыха, парная на березовых дровах.</p>
+                        <a href="#booking" class="btn" onclick="selectHall('6-местная сауна')">Выбрать</a>
+                    </div>
+                </div>
+
+                <!-- Сауна 7 мест (С бассейном) -->
+                <div class="card">
+                    <img src="media/img/komnata3.jpg" alt="Сауна 7 мест" class="card-img">
+                    <div class="card-content">
+                        <h3 class="card-title">7-местная сауна</h3>
+                        <span class="card-price">7 000 – 13 000 ₸/час</span>
+                        <div class="features">
+                            <span class="tag">Бассейн</span>
+                            <span class="tag">Караоке</span>
+                            <span class="tag">2 комнаты</span>
+                        </div>
+                        <p class="card-desc">Гостевая зона на 7 персон, бассейн, 2 комнаты отдыха, обливное ведро "Ливень".</p>
+                        <a href="#booking" class="btn" onclick="selectHall('7-местная сауна')">Выбрать</a>
+                    </div>
+                </div>
+
+                <!-- Сауна 7 мест (Хамам) -->
+                <div class="card">
+                    <img src="media/img/komnata4.jpg" alt="Сауна 7 мест Хамам" class="card-img">
+                    <div class="card-content">
+                        <h3 class="card-title">7-местная (Хамам)</h3>
+                        <span class="card-price">6 000 – 13 000 ₸/час</span>
+                        <div class="features">
+                            <span class="tag">Хамам</span>
+                            <span class="tag">Бильярд</span>
+                            <span class="tag">На дровах</span>
+                        </div>
+                        <p class="card-desc">Русская парная + Турецкий хамам. Бильярд, караоке AST MINI, массажная кушетка.</p>
+                        <a href="#booking" class="btn" onclick="selectHall('7-местная Хамам')">Выбрать</a>
+                    </div>
+                </div>
+
+                <!-- Сауна 8 мест -->
+                <div class="card">
+                    <img src="media/img/komnata5.jpg" alt="Сауна 8 мест" class="card-img">
+                    <div class="card-content">
+                        <h3 class="card-title">8-местная сауна</h3>
+                        <span class="card-price">7 000 – 14 000 ₸/час</span>
+                        <div class="features">
+                            <span class="tag">Бассейн</span>
+                            <span class="tag">Бильярд</span>
+                            <span class="tag">Караоке</span>
+                        </div>
+                        <p class="card-desc">Просторная зона на 8 персон, бассейн, бильярд, 2 комнаты отдыха.</p>
+                        <a href="#booking" class="btn" onclick="selectHall('8-местная сауна')">Выбрать</a>
+                    </div>
+                </div>
+
+                <!-- VIP Сауна -->
+                <div class="card" style="border: 2px solid var(--accent-gold);">
+                    <img src="media/img/komnata6.jpg" alt="VIP Сауна" class="card-img">
+                    <div class="card-content">
+                        <h3 class="card-title">VIP Сауна (до 20 чел)</h3>
+                        <span class="card-price">7 000 – 20 000 ₸/час</span>
+                        <div class="features">
+                            <span class="tag" style="background:var(--accent-gold)">Бассейн с водопадом</span>
+                            <span class="tag">Хамам</span>
+                        </div>
+                        <p class="card-desc">Гостевая зона на 12-20 персон. Бассейн с водопадом, русская парная + хамам, бильярд.</p>
+                        <a href="#booking" class="btn" onclick="selectHall('VIP Сауна')">Выбрать</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Гостиница -->
+    <section id="hotel" class="container">
+        <div class="title-wrapper"><h2 class="section-title">Гостиничные номера</h2></div>
+        <div class="grid">
+            <div class="card">
+                <img src="media/img/komnata7.jpg" alt="Номер" class="card-img">
+                <div class="card-content">
+                    <h3 class="card-title">Двухместный номер</h3>
+                    <span class="card-price">15 000 (12ч) / 25 000 (24ч) ₸</span>
+                    <p class="card-desc">Уютный номер с двуспальной кроватью. Wi-Fi, Smart TV, кондиционер, сейф, фен, мини-бар.</p>
+                    <a href="#booking" class="btn" onclick="selectHall('Гостиничный номер')">Забронировать</a>
+                </div>
+            </div>
+            <!-- Можно добавить больше карточек номеров, если они отличаются -->
+        </div>
+    </section>
+
+    <!-- Услуги -->
+    <section id="services" style="background-color: #f9f9f9;">
+        <div class="container">
+            <div class="title-wrapper"><h2 class="section-title">Дополнительные услуги</h2></div>
+            <div class="grid">
+                <div>
+                    <h3>SPA и Массаж</h3>
+                    <ul class="services-list">
+                        <li>Оздоровительный массаж</li>
+                        <li>Релаксирующий массаж</li>
+                        <li>Массаж в 4 руки</li>
+                        <li>SPA-процедуры / Хамам</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>В наличии</h3>
+                    <ul class="services-list">
+                        <li>Веники (березовые, дубовые)</li>
+                        <li>Полотенца, простыни, тапочки</li>
+                        <li>Чай и напитки</li>
+                        <li>Wi-Fi бесплатно</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Бронирование -->
+    <section id="booking">
+        <div class="container">
+            <div class="title-wrapper"><h2 class="section-title">Бронирование</h2></div>
+            <form class="booking-form" id="reserveForm">
+                <div class="form-group">
+                    <label for="name">Ваше имя</label>
+                    <input type="text" id="name" required placeholder="Иван">
+                </div>
+                <div class="form-group">
+                    <label for="phone">Телефон</label>
+                    <input type="tel" id="phone" required placeholder="+7 (7xx) xxx-xx-xx">
+                </div>
+                <div class="form-group">
+                    <label for="hall">Выберите зал/номер</label>
+                    <select id="hall">
+                        <option value="Не выбрано">Выберите вариант...</option>
+                        <option value="4-местная сауна">4-местная сауна</option>
+                        <option value="5-местная сауна">5-местная сауна</option>
+                        <option value="6-местная сауна">6-местная сауна</option>
+                        <option value="7-местная сауна">7-местная сауна</option>
+                        <option value="7-местная Хамам">7-местная Хамам</option>
+                        <option value="8-местная сауна">8-местная сауна</option>
+                        <option value="VIP Сауна">VIP Сауна</option>
+                        <option value="Гостиничный номер">Гостиничный номер</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Дата и время</label>
+                    <input type="datetime-local" required>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">Отправить заявку</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer id="contacts">
+        <div class="container">
+            <div class="logo" style="margin-bottom: 20px;">ХУТОРОК</div>
+            <div class="contact-info">
+                <p>📍 Мы в 2ГИС: Сауна "Хуторок"</p>
+                <p>📞 <a href="tel:+77005436303" style="color:white; font-weight:bold;">+7 700 543 63 03</a></p>
+                <p>Оплата: Наличные, Карта, Банковский перевод</p>
+            </div>
+            <div class="social-links">
+                <a href="https://www.instagram.com/hutorok.kz/" target="_blank" title="Instagram"><img src="media/img/instagram_icon.png" alt="Instagram"></a>
+                <a href="https://api.whatsapp.com/send/?phone=77005436303&text=Здравствуйте!%20Хочу%20забронировать%20сауну" target="_blank" title="WhatsApp"><img src="media/img/whatsapp_icon.png" alt="WhatsApp"></a>
+            </div>
+            <p style="font-size: 12px; margin-top: 20px;">&copy; 2026 Хуторок. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <!-- Плавающие иконки соцсетей -->
+    <div class="floating-social">
+        <a href="https://www.instagram.com/hutorok.kz/" target="_blank" title="Instagram"><img src="media/img/instagram_icon.png" alt="Instagram"></a>
+        <a href="https://api.whatsapp.com/send/?phone=77005436303&text=Здравствуйте!%20Хочу%20забронировать%20сауну" target="_blank" title="WhatsApp"><img src="media/img/whatsapp_icon.png" alt="WhatsApp"></a>
+    </div>
+
+    <script>
+        // --- JAVASCRIPT ---
+
+        // Мобильное меню
+        const burger = document.querySelector('.burger');
+        const nav = document.querySelector('.nav-links');
+
+        burger.addEventListener('click', () => {
+            nav.classList.toggle('active');
+        });
+
+        // Функция выбора зала из карточки
+        function selectHall(hallName) {
+            const select = document.getElementById('hall');
+            select.value = hallName;
+            // Плавный скролл к форме
+            document.querySelector('#booking').scrollIntoView({ 
+                behavior: 'smooth' 
+            });
+        }
+
+        // Обработка формы
+        document.getElementById('reserveForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const hall = document.getElementById('hall').value;
+            const datetime = document.querySelector('input[type="datetime-local"]').value;
+            
+            // Форматируем дату и время для читаемости
+            const dateObj = new Date(datetime);
+            const formattedDate = dateObj.toLocaleString('ru-RU', { 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric', 
+                hour: '2-digit', 
+                minute: '2-digit' 
+            });
+            
+            // Составляем сообщение для WhatsApp
+            const message = `Здравствуйте! Хочу забронировать сауну.%0A%0AИмя: ${name}%0AТелефон: ${phone}%0AВыбранный тариф: ${hall}%0AДата и время: ${formattedDate}`;
+            
+            // Переадресация в WhatsApp
+            window.open(`https://api.whatsapp.com/send/?phone=77005436303&text=${message}`, '_blank');
+            
+            // Очищаем форму после отправки
+            this.reset();
+        });
+    </script>
+</body>
+</html>
